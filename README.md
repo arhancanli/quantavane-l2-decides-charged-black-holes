@@ -35,7 +35,7 @@ At the black hole where l = 2 is critical there is a static solution with l = 2.
 - In every D ≥ 8 there are extremal black holes for which l = 3 grows as well; l = 2 grows there too.
 
 ## Programs
-See [`programs/README.md`](programs/README.md). `certL.cpp` and `coverB.cpp` verify the inequalities for one dimension at a time, `allD.cpp` and, written separately, `second_all/boxes.cpp` for all D ≥ 17 at once. The other programs are checks. The workflow *Certificates* repeats everything; it needs about 55 jobs of a few minutes each.
+See [`programs/README.md`](programs/README.md). `certL.cpp` and `coverB.cpp` verify the inequalities for one dimension at a time, `allD.cpp` and `second_all/boxes.cpp` for all D ≥ 17 at once; the paper says what these two share. The other programs are checks. The workflow *Certificates* repeats everything; it needs about 55 jobs of a few minutes each.
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content. Contact: arhan@quantavane.com

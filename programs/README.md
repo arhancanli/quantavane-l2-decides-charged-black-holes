@@ -6,7 +6,7 @@ Paper: `../paper/main.pdf`. n = D-2. The proof depends on `certL.cpp` or `coverB
 | `certL.cpp`, `run_share.sh` | the inequalities for one n (part A below) | intervals, every result widened |
 | `coverB.cpp`, `run_second.sh` | the same statement, written separately (part A) | intervals, hardware rounding |
 | `allD.cpp`, `run_all.sh`, `count.sh` | the inequalities for all n >= 15 at once (part B) | intervals, hardware rounding |
-| `second_all/` (`boxes.cpp`, `tests.inc`, `coverage.py`, `points.py`, `rules.py`) | the same statement as `allD.cpp`, written separately; own README | intervals, rounding to nearest with the sign of the exact error |
+| `second_all/` (`boxes.cpp`, `tests.inc`, `coverage.py`, `points.py`, `rules.py`) | the same statement as `allD.cpp`, with an own arithmetic, own subdivision and own test of the tiling, but with the same rearranged W and the same estimate of s/nu; own README | intervals, rounding to nearest with the sign of the exact error |
 | `check_identities.py` | the change of variables and the polynomial W | exact rational numbers |
 | `check_paper.py` | the other identities of the paper, with a control that must fail | exact rational numbers |
 | `check_l3.cpp` | static equation for l = 2, 3, 4: where l = 2 is critical, l = 3 and 4 do not grow | floating point, a control |

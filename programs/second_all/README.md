@@ -31,3 +31,6 @@ Every accepted cell of positions is recorded; a box counts only if the record ru
 ## Programs
 `boxes.cpp`, `tests.inc`: `boxes control`, `boxes points k seed`, `boxes cover c i m`. `boxes sample k seed` with `rules.py`: the test that closed the box around a random point, checked from the definitions at 90 positions. `points.py`: compares printed enclosures with the definitions above in 360 digits. `coverage.py`: exact tiling of the parameter range by the closed root boxes, with three controls.
 Compile: `c++ -std=c++11 -O2 -mfma -ffp-contract=off -o boxes boxes.cpp` (without -mfma on arm64).
+
+## What the controls do not see
+Two kinds of wrong program would pass the controls of the workflow: one with a wrong monotonicity bound (the comparison uses boxes of width zero), and one that forgets the condition W <= 0 in test 1 (with the five values of w it holds wherever it is needed). Both were tested separately: 24000 boxes of positive width with random points inside, and 3000 random values of w. No error was found. These two tests are not a part of the workflow.
