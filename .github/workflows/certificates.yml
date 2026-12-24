@@ -1,0 +1,126 @@
+name: Certificates
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/certificates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Every program prints a line that begins with RESULT and ends with exit code 1 if anything fails or stays open.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NMIN: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact identities
+        run: |
+          python3 check_identities.py
+          python3 check_paper.py
+      - name: Tests and controls of allD, control with l = 3 and 4
+        run: |
+          c++ -std=c++11 -O2 -frounding-math -ffp-contract=off -o allD allD.cpp
+          c++ -std=c++11 -O2 -o check_l3 check_l3.cpp
+          ./allD test 300
+          ./allD control
+          ./allD random 20000
+          ./check_l3
+  one-dimension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        program: [run_share.sh, run_second.sh]
+        n: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests, controls and cover for D = n+2
+        run: sh ${{ matrix.program }} 0 1 ${{ matrix.n }} ${{ matrix.n }}
+  all-dimensions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    env:
+      NMIN: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        s: ["1 0 8", "1 1 8", "1 2 8", "1 3 8", "1 4 8", "1 5 8", "1 6 8", "1 7 8", "2 0 4", "2 1 4", "2 2 4", "2 3 4", "3 0 1"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: One share
+        working-directory: programs
+        run: sh run_all.sh ${{ matrix.s }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ strategy.job-index }}
+          path: programs/out_*.txt
+  second-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    env:
+      NMIN: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        s: ["1 0 19", "1 1 19", "1 2 19", "1 3 19", "1 4 19", "1 5 19", "1 6 19", "1 7 19", "1 8 19", "1 9 19", "1 10 19", "1 11 19", "1 12 19", "1 13 19", "1 14 19", "1 15 19", "1 16 19", "1 17 19", "1 18 19", "2 0 1"]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/second_all
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and one share of boxes.cpp
+        run: |
+          c++ -std=c++11 -O2 -mfma -frounding-math -ffp-contract=off -o boxes boxes.cpp
+          ./boxes control
+          ./boxes points 2000 1 | python3 points.py
+          code=0; ./boxes cover ${{ matrix.s }} > out.txt || code=$?
+          grep -v "^ROOT" out.txt | tail -20
+          mv out.txt "out_$(echo ${{ matrix.s }} | tr ' ' '_').txt"; exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: second-${{ strategy.job-index }}
+          path: programs/second_all/out_*.txt
+  complete:
+    needs: [checks, one-dimension, all-dimensions, second-all]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NMIN: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          path: results
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: second-*
+          path: results2
+          merge-multiple: true
+      - name: All shares present and closed, all other jobs successful
+        run: |
+          DIR=results sh programs/count.sh
+          python3 programs/second_all/coverage.py $NMIN results2/out_*.txt
+          test "${{ needs.checks.result }}" = success
+          test "${{ needs.one-dimension.result }}" = success
+          test "${{ needs.all-dimensions.result }}" = success
+          test "${{ needs.second-all.result }}" = success
+          echo "RESULT ALL CERTIFICATES CLOSED"

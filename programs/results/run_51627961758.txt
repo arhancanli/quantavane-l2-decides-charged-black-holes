@@ -1,0 +1,63 @@
+Lines printed by the public run 51627961758 (GitHub Actions, 24 December 2026, repository arhancanli/quantavane-two-source-de-sitter,
+branch interval-tests-73, commit 7ffc8726b3fd304d250a836d2e410919c5722f82): 20 of 20 jobs finished with success. n = D-2.
+
+n 6 self-test: 29014 comparisons, 0 failed
+RESULT control n 6 OK
+RESULT second program n 6 share 0 of 1 roots 1920 closed 51678 (no hole 1483, S 39573, W<=0 6373, W>=0 4249) open 0 incomplete roots 0 gaps 0 cells 61928187 CLOSED
+n 6 self-test: 23020 comparisons, 0 failed
+RESULT control n 6 OK
+RESULT n 6 part roots 3600 closed boxes 86309 grown 32 stable 1724 flat 8144 open 0 left 0 cells 278758147 uncovered 0 incomplete roots 0 longest 255 CLOSED
+n 7 self-test: 28575 comparisons, 0 failed
+RESULT control n 7 OK
+RESULT second program n 7 share 0 of 1 roots 1920 closed 12097 (no hole 1437, S 8920, W<=0 1289, W>=0 451) open 0 incomplete roots 0 gaps 0 cells 8392173 CLOSED
+n 7 self-test: 22691 comparisons, 0 failed
+RESULT control n 7 OK
+RESULT n 7 part roots 3600 closed boxes 35822 grown 47 stable 867 flat 4557 open 0 left 0 cells 82347226 uncovered 0 incomplete roots 0 longest 255 CLOSED
+n 8 self-test: 28919 comparisons, 0 failed
+RESULT control n 8 OK
+RESULT second program n 8 share 0 of 1 roots 1920 closed 9755 (no hole 1379, S 7341, W<=0 724, W>=0 311) open 0 incomplete roots 0 gaps 0 cells 5771924 CLOSED
+n 8 self-test: 22633 comparisons, 0 failed
+RESULT control n 8 OK
+RESULT n 8 part roots 3600 closed boxes 32688 grown 57 stable 390 flat 4722 open 0 left 0 cells 70606919 uncovered 0 incomplete roots 0 longest 255 CLOSED
+n 9 self-test: 28581 comparisons, 0 failed
+RESULT control n 9 OK
+RESULT second program n 9 share 0 of 1 roots 1920 closed 9208 (no hole 1338, S 6901, W<=0 691, W>=0 278) open 0 incomplete roots 0 gaps 0 cells 5197608 CLOSED
+n 9 self-test: 22452 comparisons, 0 failed
+RESULT control n 9 OK
+RESULT n 9 part roots 3600 closed boxes 31429 grown 54 stable 127 flat 4422 open 0 left 0 cells 68184355 uncovered 0 incomplete roots 0 longest 519 CLOSED
+n 10 self-test: 28804 comparisons, 0 failed
+RESULT control n 10 OK
+RESULT second program n 10 share 0 of 1 roots 1920 closed 9099 (no hole 1345, S 6692, W<=0 680, W>=0 382) open 0 incomplete roots 0 gaps 0 cells 5019564 CLOSED
+n 10 self-test: 22372 comparisons, 0 failed
+RESULT control n 10 OK
+RESULT n 10 part roots 3600 closed boxes 32055 grown 54 stable 0 flat 3908 open 0 left 0 cells 71447299 uncovered 0 incomplete roots 0 longest 492 CLOSED
+n 11 self-test: 22541 comparisons, 0 failed
+RESULT control n 11 OK
+RESULT n 11 part roots 3600 closed boxes 34295 grown 104 stable 0 flat 3361 open 0 left 0 cells 79363669 uncovered 0 incomplete roots 0 longest 505 CLOSED
+n 11 self-test: 28766 comparisons, 0 failed
+RESULT control n 11 OK
+RESULT second program n 11 share 0 of 1 roots 1920 closed 9093 (no hole 1363, S 6492, W<=0 696, W>=0 542) open 0 incomplete roots 0 gaps 0 cells 4967704 CLOSED
+n 12 self-test: 22427 comparisons, 0 failed
+RESULT control n 12 OK
+RESULT n 12 part roots 3600 closed boxes 37159 grown 327 stable 0 flat 2927 open 0 left 0 cells 88955823 uncovered 0 incomplete roots 0 longest 504 CLOSED
+n 12 self-test: 28903 comparisons, 0 failed
+RESULT control n 12 OK
+RESULT second program n 12 share 0 of 1 roots 1920 closed 9183 (no hole 1319, S 6462, W<=0 751, W>=0 651) open 0 incomplete roots 0 gaps 0 cells 5062697 CLOSED
+n 13 self-test: 22391 comparisons, 0 failed
+RESULT control n 13 OK
+RESULT n 13 part roots 3600 closed boxes 39898 grown 493 stable 0 flat 2729 open 0 left 0 cells 98236692 uncovered 0 incomplete roots 0 longest 392 CLOSED
+n 13 self-test: 28815 comparisons, 0 failed
+RESULT control n 13 OK
+RESULT second program n 13 share 0 of 1 roots 1920 closed 9265 (no hole 1386, S 6416, W<=0 742, W>=0 721) open 0 incomplete roots 0 gaps 0 cells 5101224 CLOSED
+n 14 self-test: 28808 comparisons, 0 failed
+RESULT control n 14 OK
+RESULT second program n 14 share 0 of 1 roots 1920 closed 9603 (no hole 1469, S 6501, W<=0 903, W>=0 730) open 0 incomplete roots 0 gaps 0 cells 5318278 CLOSED
+n 14 self-test: 22344 comparisons, 0 failed
+RESULT control n 14 OK
+RESULT n 14 part roots 3600 closed boxes 42487 grown 733 stable 0 flat 2660 open 0 left 0 cells 107286486 uncovered 0 incomplete roots 0 longest 326 CLOSED
+n 15 self-test: 28892 comparisons, 0 failed
+RESULT control n 15 OK
+RESULT second program n 15 share 0 of 1 roots 1920 closed 9738 (no hole 1445, S 6593, W<=0 1083, W>=0 617) open 0 incomplete roots 0 gaps 0 cells 5428394 CLOSED
+n 15 self-test: 22341 comparisons, 0 failed
+RESULT control n 15 OK
+RESULT n 15 part roots 3600 closed boxes 45122 grown 1044 stable 0 flat 2560 open 0 left 0 cells 116526718 uncovered 0 incomplete roots 0 longest 596 CLOSED

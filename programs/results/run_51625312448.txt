@@ -1,0 +1,27 @@
+Lines printed by the public run 51625312448 (GitHub Actions, 24 December 2026, repository arhancanli/quantavane-two-source-de-sitter,
+branch interval-tests-72, commit b25e82ce5417b0064f7308546e1e11503b6c0007): all jobs finished with success. mu = 1/n in [0, 1/15], n = D-2.
+
+RESULT all n >= 15, chart 1 share 0 of 8: roots 260 of 2080 closed 20904 (no hole 3528, S 16031, W<=0 1345) open 0 incomplete roots 0 gaps 0 cells 5489731 CLOSED
+RESULT all n >= 15, chart 1 share 1 of 8: roots 260 of 2080 closed 16758 (no hole 2696, S 13978, W<=0 84) open 0 incomplete roots 0 gaps 0 cells 3460544 CLOSED
+RESULT all n >= 15, chart 1 share 2 of 8: roots 260 of 2080 closed 50194 (no hole 199, S 42989, W<=0 7006) open 0 incomplete roots 0 gaps 0 cells 13056145 CLOSED
+RESULT all n >= 15, chart 1 share 3 of 8: roots 260 of 2080 closed 40827 (no hole 167, S 37421, W<=0 3239) open 0 incomplete roots 0 gaps 0 cells 11421379 CLOSED
+RESULT all n >= 15, chart 1 share 4 of 8: roots 260 of 2080 closed 45879 (no hole 134, S 38986, W<=0 6759) open 0 incomplete roots 0 gaps 0 cells 15714896 CLOSED
+RESULT all n >= 15, chart 1 share 5 of 8: roots 260 of 2080 closed 35621 (no hole 133, S 31368, W<=0 4120) open 0 incomplete roots 0 gaps 0 cells 13147222 CLOSED
+RESULT all n >= 15, chart 1 share 6 of 8: roots 260 of 2080 closed 38867 (no hole 133, S 33923, W<=0 4811) open 0 incomplete roots 0 gaps 0 cells 14357881 CLOSED
+RESULT all n >= 15, chart 1 share 7 of 8: roots 260 of 2080 closed 26985 (no hole 975, S 22557, W<=0 3453) open 0 incomplete roots 0 gaps 0 cells 10083742 CLOSED
+RESULT all n >= 15, chart 2 share 0 of 4: roots 2100 of 8400 closed 64890 (no hole 3600, S 56747, W<=0 4543) open 0 incomplete roots 0 gaps 0 cells 12443099 CLOSED
+RESULT all n >= 15, chart 2 share 1 of 4: roots 2100 of 8400 closed 33935 (no hole 3086, S 28580, W<=0 2269) open 0 incomplete roots 0 gaps 0 cells 6252645 CLOSED
+RESULT all n >= 15, chart 2 share 2 of 4: roots 2100 of 8400 closed 30318 (no hole 2382, S 26046, W<=0 1890) open 0 incomplete roots 0 gaps 0 cells 5323128 CLOSED
+RESULT all n >= 15, chart 2 share 3 of 4: roots 2100 of 8400 closed 60364 (no hole 2795, S 55560, W<=0 2009) open 0 incomplete roots 0 gaps 0 cells 10767727 CLOSED
+RESULT all n >= 15, chart 3 share 0 of 1: roots 3840 of 3840 closed 3842 (no hole 2533, S 0, W<=0 1309) open 0 incomplete roots 0 gaps 0 cells 8624 CLOSED
+RESULT all n >= 15: COMPLETE, 13 of 13 shares CLOSED, all 14320 root boxes
+RESULT control OK
+RESULT control l = 3: critical holes 122, extremal holes 12, wrong 0 OK
+RESULT random holes OK
+RESULT self-test: 0 of 300 rounds with a failure OK
+RESULT tests and controls PASSED
+W <= 0 claimed at stable holes: 225, noticed as wrong 225
+interval operations against exact integers: 40000 rounds, wrong 0, inexact products 40000
+logarithm and exponential: 20000 rounds, wrong 0
+random holes, real n from 15 to 15000: 15378, closed by S 9365, by W <= 0 6013, wrong 0
+self-test: 24342 comparisons, 1946 with a wide interval, 0 failed

@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+% ---------------------------------------------------------------- three switches
+\newif\ifallD \allDtrue              % \allDfalse: the cut version, statement for D <= 17 only (Section 7 disappears)
+\newif\ifsecondrun \secondruntrue   % \secondruntrue: a second program for all D >= 17 has closed; then fill in the next line
+\newcommand{\secondrunnumber}{51639300346}   % number of its public run
+\newcommand{\SecondProgram}{\ifsecondrun A second program (\texttt{boxes.cpp}), with other parameters, other subdivisions and another arithmetic, closes the same set (public run \secondrunnumber). It uses the same Proposition \ref{crit} and the same choice of $c$.\fi}
+\newcommand{\SearchPending}{}
+% ----------------------------------------------------------------
+\ifallD
+\newcommand{\Drange}{D\ge4}\newcommand{\Dhigh}{D\ge8}
+\newcommand{\rowall}{$D\ge18$ & Sections \ref{sComp} to \ref{sCrit} and the computation of Theorem \ref{Tall}: \ifsecondrun two programs\else one interval program\fi\\}
+\newcommand{\absall}{; for all $D\ge17$ at once they are verified by \ifsecondrun two programs\else one program\fi\ in which $1/(D-2)$ is an interval}
+\else
+\newcommand{\Drange}{4\le D\le17}\newcommand{\Dhigh}{8\le D\le17}
+\newcommand{\rowall}{}\newcommand{\absall}{}
+\fi
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\la}{\lambda}\newcommand{\be}{\beta}\newcommand{\ze}{\zeta}\newcommand{\ga}{\gamma}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}\newcommand{\cM}{\mathcal M}\newcommand{\cE}{\mathcal E}
+\newcommand{\RN}{Reissner--Nordstr\"om}\newcommand{\wh}{\widehat}\newcommand{\tfr}[2]{{\textstyle\frac{#1}{#2}}}
+\emergencystretch=1.5em
+\title{Charged static black holes with a cosmological constant $\Lambda\ge0$:\\ if any mode grows, a mode with $l=2$ grows}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Charged static black holes with a positive cosmological constant are unstable in $D\ge7$ dimensions if the charge is large (Konoplya and Zhidenko 2009). Numerical work for $D\le11$ and the limit of large $D$ at leading order (Tanabe 2015) indicate that $l=2$ is the harmonic with the smallest critical charge. We prove, for $\Drange$, $\Lambda\ge0$, a round horizon and every charge up to and including the extremal one: if any mode grows, then a mode with $l=2$ grows. For $D\ge7$, $\Lambda>0$ and a given ratio $r_h/r_c$ of the horizon radii, the critical charge of $l=2$ is strictly smaller than that of every other harmonic that has one. The proof compares each harmonic with $l=2$ at the hole where $l=2$ is critical, and reduces the statement to inequalities on a compact set of parameters. For $D=8$ to $17$ these are verified by two programs with interval arithmetic\absall. The cases $D\le7$ and the existence of the critical charges are taken from an earlier preprint. The theorem orders thresholds; it does not say that $l=2$ grows fastest.
+\end{abstract}
+
+\section{The result and what was known}
+A static black hole with charge $Q$, mass $M$ and cosmological constant $\Lambda$ in $D$ dimensions has the metric
+\begin{equation}\label{metric}
+ds^2=-f\,dt^2+\frac{dr^2}f+r^2d\Omega_{D-2}^2,\qquad f=1-\la r^2-\frac{2M}{r^{D-3}}+\frac{Q^2}{r^{2(D-3)}},\qquad\la=\frac{2\Lambda}{(D-1)(D-2)} .
+\end{equation}
+$r_h$ is the event horizon and $r_c$ the cosmological horizon if $\Lambda>0$; we always assume $r_h<r_c$. The hole is \emph{extremal} if $f'(r_h)=0$; the charge is then the largest one, $Q_{\rm ext}$, for the given $r_h/r_c$ (for $\Lambda=0$: for the given $r_h$). A \emph{growing mode} is a solution of the linearised Einstein--Maxwell equations proportional to $e^{\sigma t}$ with $\operatorname{Re}\sigma>0$, built from one spherical harmonic, regular at the future event horizon and at the future cosmological horizon (for $\Lambda=0$: bounded at infinity), and not a change of coordinates. We say that a harmonic $l$ \emph{grows} if there is a growing mode of scalar type with this $l$.
+
+\begin{theorem}\label{T} Let $\Drange$, $\Lambda\ge0$, and let the horizon be a round sphere. Let $0\le Q\le Q_{\rm ext}$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] If the hole has any growing mode, then $l=2$ grows.
+\item[(b)] Let in addition $D\ge7$, $\Lambda>0$, and fix $0<r_h/r_c<1$. There is one number $0<Q_2<Q_{\rm ext}$ such that $l=2$ grows if and only if $Q>Q_2$. If a harmonic $l\ge3$ grows for some charge, then there is one number $Q_l$ such that it grows if and only if $Q>Q_l$, and
+\[Q_2<Q_l<Q_{\rm ext}.\]
+\end{enumerate}
+\end{theorem}
+Part (a) is a statement about each single hole. So it holds along every family of holes. Wherever \cite[Theorems 12 and 14]{C} give a critical charge for given $r_h/r_c$, for given $\Lambda r_h^2$ or for given mass and $\Lambda$, it is the one of $l=2$. Whether a given hole has a growing mode is a question about one ordinary differential equation, \eqref{ode} below with $l=2$. Since only finitely many harmonics can grow, (b) says that for charges slightly above $Q_2$ no other harmonic grows.
+
+\medskip\noindent\emph{What each case rests on.}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l@{\quad}p{12.2cm}}
+\hline
+$\Lambda=0$, all $D$ & no mode grows, for any charge: \cite[Theorem 1(c)]{C}, for $Q=0$ see \cite{Ca}; $D=6$ to $11$ also \cite{Vi}\\
+$D=4,5$ & no mode grows: Kodama and Ishibashi \cite{KI2}\\
+$D=6,7$ & among the harmonics only $l=2$ can grow: \cite[Theorem 6]{C}\\
+$D=8$ to $17$ & Sections \ref{sComp} to \ref{sCrit} and the computation of Theorem \ref{Tone}: two interval programs\\
+\rowall
+\hline
+\end{tabular}
+\end{center}
+The theorem is therefore \emph{computer-assisted} for $\Dhigh$. \ifallD For $D=18$ and higher the computation \ifsecondrun was done twice\else was done by one program only\fi. \SecondProgram\ \fi Inputs \ref{i3} to \ref{i6} of Section \ref{sSet} and a part of \ref{i1} are taken from \cite{C}, a preprint of the author that is not peer reviewed either.
+
+\subsection{What was known}
+\emph{The order of the harmonics is not a finding of this paper.} It was stated before from numerical work and in the limit of large $D$. The page numbers are those of the arXiv versions.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item K.~Tanabe \cite[Section 3, (3.10)]{Ta} gave the critical charge of every harmonic at leading order in $1/D$, with $l$ and $r_c/r_h$ fixed. In his units (horizon radius $1$, extremal charge $1$, cosmological radius $L$)
+\[Q_l^2=\frac{L^2(l-1)-1}{L^2(l-1)+1},\]
+and he noted: ``We can see $Q_\ell\ge Q_{\ell=2}$''. This is the order of Theorem \ref{T}(b) in the limit. It is a leading order without a bound of the error, so it gives no statement for a given $D$. See also \cite[Section 3]{Ta2}.
+\item B.~Chen and P.-C.~Li \cite[p.~13, Fig.~3]{CL} found the same order from plots of the large-$D$ limit, also with a Gauss--Bonnet term, and P.-C.~Li, C.-Y.~Zhang and B.~Chen \cite{LZC} stated in this limit that where the mode $l=N$ is static, the modes $l<N$ grow and the modes $l>N$ do not (p.~6), and that the growth rate falls with $l$ (p.~9).
+\item R.~A.~Konoplya and A.~Zhidenko discovered the instability \cite{KZ3}. From their computations for $D\le11$ they wrote that ``higher multipoles are more stable'' \cite[p.~2]{KZ4}; data are shown for $l=2$. Similar sentences are in \cite[p.~8]{KZ1} and \cite[p.~2 and Fig.~1]{KZ3}.
+\item O.~J.~C.~Dias and J.~E.~Santos \cite{DS} explained the origin of the instability near the extremal horizon, where a larger $l$ makes it harder to violate the bound for the mass (p.~6). They computed the critical charge of $l=2$ for $D=7$ to $11$ (Fig.~3), found that at extremality modes with lower $l$ grow faster (p.~12), and listed the harmonics that grow: $l=2$ for $D=6,7$, also $l=3$ for $D=8,9$, and $l=2,3,4$ for $D=10,11$ (p.~22).
+\item R.-G.~Cai, L.~Li and H.-T.~Sun \cite{CLS} studied the instability with a Gauss--Bonnet term: for $D\ge6$ a larger $l$ makes it weaker (near-horizon bound p.~4, numerical p.~9), but for $D=5$, where only this term makes the holes unstable, higher $l$ can be more unstable (p.~9). So in other theories the order can be different.
+\item V.~Cardoso, M.~Lemos and M.~Marques \cite{CLM} found the threshold of $l=2$ for $r_h\to r_c$.
+\end{itemize}
+The method rests on the master equations and the $S$-deformation of H.~Kodama and A.~Ishibashi \cite{KI2,IK}, and on the use of a static solution for a deformation, due to M.~Kimura and T.~Tanaka \cite{KT} (see also \cite{Kim}). That there is exactly one critical charge for each $r_h/r_c$ is proved in \cite{C}. What is added here is a proof of the order against $l=2$ for each given $D$ with $\Dhigh$. We know of no earlier one. (Search of 24 December 2026 by titles and words: INSPIRE, among them the works that cite \cite{KZ3,KZ4,CLM,DS,Ta,CL,LZC}, the arXiv lists of November and December 2026, DataCite, GitHub; not searched: Google Scholar, ADS, MathOverflow, HAL.) \SearchPending
+
+\subsection{What the theorem does not say}\label{sNot}
+(1) It is about single modes of the linearised equations. ``No growing mode'' is not decay; there is no bound for sums of infinitely many modes and no non-linear statement. (2) It compares critical charges, not rates: it does not say that $l=2$ is the mode that grows fastest. (3) It compares each $l\ge3$ with $l=2$, not $l=3$ with $l=4$. (4) It gives no value of $Q_2$; enclosures for $D=7$ to $11$ are in \cite[Section 11]{C}. (5) It is for round horizons, without rotation. (6) It is no statement that other harmonics are harmless: in every $D\ge8$ there are extremal holes for which $l=3$ grows as well \cite[Theorem 10]{C}. There $l=2$ grows too, by \cite[Theorem 2]{C}.
+
+\subsection{Why this needs a proof, and the idea}
+In the equation for the harmonic $l$ the potential has the factor $U_l=\kappa_l\,(n-2Nw_l)$, see \eqref{U}. Both factors increase with $l$. But close to the hole the second factor can be negative, and there a larger $\kappa_l$ makes $U_l$ more negative. So the potentials of two harmonics are in general not ordered at every point.
+
+The proof uses the hole where $l=2$ is critical. There $l=2$ has a static solution, and it gives a function $p$ that measures its logarithmic derivative. For $\Lambda=0$ and $Q=M$ one can solve every harmonic in closed form (E.~Vitchev \cite{Vi}): $P=l\,(1-s)$ with $s=(r_h/r)^{D-3}$ satisfies the equation $C_l[P]=0$ of Section \ref{sSet}, so there the functions of two harmonics differ only by the factor $l'/2$. For the other holes we use $P=l'p/\cD$ with a denominator $\cD$ that is $1$ at this point. This $P$ proves that $l'$ does not grow, if two inequalities hold that contain only $p$ (Section \ref{sComp}). They become equalities for $\Lambda=0$, $Q=M$, so an estimate has to be sharp there. It turns out that an upper bound of $p$ is enough, and that good upper bounds are quotients $f/\ze$ with a simple function $\ze$ (Section \ref{sBar}). What remains is a statement about finitely many explicit functions on a compact set (Section \ref{sCrit}). It is proved by interval arithmetic (\ifallD Sections \ref{sOne} and \ref{sAll}\else Section \ref{sOne}\fi).
+
+\section{Setting and inputs}\label{sSet}
+Let $n=D-2$, $N=n-1$, $r_h=1$, $s=r^{-N}$, $L=\la r^2$, $q=Q^2$, $x=2M$. From $f(1)=0$,
+\begin{equation}\label{f} f=1-L-xs+qs^2,\qquad x=1+q-\la,\qquad k_1:=\frac{f'(1)}N=1-q-\frac{n+1}N\,\la .\end{equation}
+The event horizon is non-degenerate if and only if $k_1>0$. For $\la>0$ the zero $r_c$ of $f$ is always simple. For $l\ge2$ let $m_l=(l-1)(l+n)$ and
+\begin{equation}\label{A} A_l>0,\quad A_l^2-(n+1)xA_l=4m_lq,\qquad B_l=\frac{nA_l}{2m_l},\qquad w_l=\frac{B_ls}{1+B_ls},\qquad\kappa_l=\frac{l(l+N)}n,\end{equation}
+\begin{equation}\label{U} U_l=\kappa_l\,(n-2Nw_l),\qquad h_l=r^{n/2-1}\bigl(m_l+\tfr{nA_l}2s\bigr).\end{equation}
+For the gravitational master field $\Phi_-$ of \cite[(5.61)--(5.63)]{KI2} and $u=h_l\Phi_-$ the master equation is \cite[Section 2]{C}
+\begin{equation}\label{ode}\Bigl(\frac f{h_l^2}u'\Bigr)'=\Bigl(\frac{U_l}{r^2h_l^2}+\frac{\sigma^2}{fh_l^2}\Bigr)u .\end{equation}
+For a smooth function $P$ put
+\begin{equation}\label{C} C_l[P]=U_l+rP'-NP+2Nw_lP-\frac{P^2}f .\end{equation}
+\emph{Inputs.}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\renewcommand{\theenumi}{I\arabic{enumi}}\renewcommand{\labelenumi}{(\theenumi)}
+\item\label{i1} \emph{Only $\Phi_-$ with $l\ge2$ can grow.} Tensor-type and vector-type modes do not grow \cite{KI2,IK}. For scalar type there is nothing to consider for $l=0$ (Birkhoff's theorem), and the second master field $\Phi_+$, the only one for $l=1$, does not grow \cite[Lemma 5]{C}.
+\item\label{i2} \emph{Criterion} \cite{KI2}. If $P$ is smooth on $[1,r_c]$, zero at both horizons, and $C_l[P]\ge0$ between them, then $l$ does not grow. Indeed $rh_l'/h_l=\frac n2-1-Nw_l$ gives
+\begin{equation}\label{en}\frac{f|u'|^2}{h_l^2}+\frac{U_l|u|^2}{r^2h_l^2}+\Bigl(\frac{P|u|^2}{rh_l^2}\Bigr)'=\frac f{h_l^2}\Bigl|u'+\frac{Pu}{rf}\Bigr|^2+\frac{C_l[P]\,|u|^2}{r^2h_l^2} .\end{equation}
+For a growing mode $u$ falls exponentially in $\int dr/f$ at both horizons. Multiply \eqref{ode} by $\bar u$ and integrate: $-\sigma^2\int|u|^2/(fh_l^2)\,dr$ is the integral of the right side of \eqref{en}, so $\sigma^2\le0$, a contradiction.
+\item\label{i3} \emph{One threshold for each harmonic} \cite[Theorem 12(c)]{C}. Let $D\ge4$, $\la>0$, $l\ge2$ and $0<r_h/r_c<1$. Either $l$ grows for no charge, or there is one number $0<Q_l<Q_{\rm ext}$ such that $l$ grows if and only if $Q>Q_l$; the extremal hole is included.
+\item\label{i4} \emph{Extremal holes} \cite[Theorem 2]{C}. For $D\ge7$ and $\la>0$ the harmonic $l=2$ grows for every extremal hole. With (\ref{i3}), $Q_2$ exists for every $0<r_h/r_c<1$.
+\item\label{i5} \emph{The static solution at the threshold} \cite[Lemmas 8 and 9]{C}. If $Q=Q_l$, then $l$ does not grow, and \eqref{ode} with $\sigma=0$ has a solution $u$ that is analytic and positive on $[1,r_c]$, both horizons included. The function $P=-rfu'/u$ satisfies $C_l[P]=0$, and $P<\kappa_l$ between the horizons.
+\item\label{i6} \emph{High harmonics} \cite[Theorem 6]{C}. For $\la\ge0$ the harmonics $l\ge D-3$ do not grow, and for $D=7$ only $l=2$ can grow.
+\end{enumerate}
+The proof of (\ref{i3}) in \cite{C} uses that the function $P$ of (\ref{i5}), taken at the threshold, satisfies $C_l[P]\ge0$ also for every hole with less charge and the same $r_h/r_c$.
+
+\emph{The cases without a computation.} For $\la=0$ nothing grows. For $D=4$ and $5$ (\ref{i6}) leaves no $l\ge2$, for $D=6$ and $7$ only $l=2$. With (\ref{i1}), (\ref{i3}) and (\ref{i4}) this is Theorem \ref{T} for $\la=0$ and for $D\le7$. From now on $\la>0$ and $D\ge8$, that is $n\ge6$.
+
+\section{Comparison with $l=2$ at the critical hole}\label{sComp}
+Fix $0<r_h/r_c<1$. We write $H$ for the hole with this ratio and $Q=Q_2$. Symbols without an index belong to $l=2$: $m=n+2$, $\kappa=2(n+1)/n$, $B$, $w=Bs/(1+Bs)$, $U$; and $\be=B/n$. In terms of $\be$ and $\delta:=q-\be^2$ equation \eqref{A} for $l=2$ reads
+\begin{equation}\label{par} x=2\be-\delta\theta,\qquad \la=(1-\be)^2+\delta(1+\theta),\qquad\theta=\frac2{(n+1)\be}.\end{equation}
+On $H$ let $u$ be the static solution of (\ref{i5}) and
+\[p=-\frac{rfu'}{2u}.\]
+\begin{lemma}\label{H} On $H$: $k_1>0$ and $\frac n{n-2}<B<n$; $U$ has a zero between the horizons; $p$ is analytic on $[1,r_c]$, zero at both horizons, and $0<p<\frac{n+1}n$ between them. With $E=p^2/f$,
+\begin{equation}\label{dp} rp'=Np+2E-(n+1)+\frac{2Nw}n\,(n+1-np).\end{equation}\end{lemma}
+\begin{proof} $H$ is not extremal, so $k_1>0$. Equation \eqref{dp} is $C_2[2p]=0$ divided by $2$, and $2p<\kappa$ is part of (\ref{i5}). Put $\phi=fu'/h^2$; then $\phi'=Uu/(r^2h^2)$ and $\phi=0$ at both horizons. $U$ increases strictly with $r$, because $w$ falls. As $u>0$, $U$ changes sign once, from $-$ to $+$, so $\phi<0$ between the horizons and $p>0$. In particular $U(1)<0$, that is $n+nB<2NB$, or $B>\frac n{n-2}$. For the upper bound suppose $\be\ge1$. By \eqref{par} $\delta>-(1-\be)^2$, since $\la>0$. Hence $k_1<1-q=1-\be^2-\delta<1-\be^2+(1-\be)^2=2(1-\be)\le0$, a contradiction.\end{proof}
+
+\begin{lemma}\label{Bl} Let $q>0$, $k_1>0$, $l'=2+d$ with $d\ge1$, and $\ga=\min(1,\be/\sqrt q)$. Then $B/B_{l'}-1\ge\ga\,d$.\end{lemma}
+\begin{proof} Let $y(l)=m_l/A_l=n/(2B_l)$ for real $l\ge2$. By \eqref{A}
+\[8q\,y(l)=R(l)-(n+1)x,\qquad R(l)^2=(n+1)^2x^2+16qm_l=16q\bigl(l+\tfr N2\bigr)^2+(n+1)^2(x^2-4q),\]
+and $B/B_{l'}=y(l')/y(2)$, $1/y(2)=2\be$. If $x^2\le4q$, then $R'\ge4\sqrt q$, so $y(l')-y(2)\ge d/(2\sqrt q)$ and $B/B_{l'}-1\ge d\be/\sqrt q$. If $x^2\ge4q$, then $R$ is convex and $B/B_{l'}-1\ge d\,y'(2)/y(2)$. With $a=2\be=A/m$ and $(n+1)x=ma-4q/a$ one finds $R(2)=ma+4q/a$ and
+\[\frac{y'(2)}{y(2)}=\frac{(n+3)a^2}{(n+2)a^2+4q},\]
+which is $\ge1$ if $a\ge2\sqrt q$. This holds, because $a$ is the positive root of $ma^2-(n+1)xa-4q$, and at $a=2\sqrt q$ this polynomial has the value $2(n+1)\sqrt q\,(2\sqrt q-x)\le0$; note that $x>0$, since $(n+1)x=2+2nq+Nk_1$.\end{proof}
+
+For a number $p$ and a position between the horizons put $g=\ga/(1+Bs)$, $E=p^2/f$ and
+\begin{equation}\label{S}\begin{aligned}
+S_2&=g\Bigl[(n+1)^2(1-p)-\frac{N}{1+Bs}\,p\,(n+1-np)+2(n+1)E\Bigr]-(n+3)E,\\
+S_A&=g^2(n+1-np)^2-E .\end{aligned}\end{equation}
+\begin{lemma}\label{id} On $H$ let $l'=2+d$, $d\ge1$, $w'=w_{l'}$, and
+\[T=g\,(n+1-np)-1,\qquad\cD=1+\frac{d\,T}{l'+N},\qquad T_0=\frac1d\Bigl(\frac B{B_{l'}}-1\Bigr)\frac{n+1-np}{1+Bs}-1 .\]
+Then $\cD>0$ on $[1,r_c]$, and with $P=l'p/\cD$
+\begin{equation}\label{main}\frac{C_{l'}[P]}{l'}=\frac d{(l'+N)\,\cD^2}\,\bigl(S_2+d\,S_A\bigr)+\frac{2Nw'}n\,\frac d\cD\,(T_0-T).\end{equation}\end{lemma}
+\begin{proof} Let $Y=n+1-np$. It is positive on $[1,r_c]$, so $T>-1$ and $\cD>1-d/(l'+N)>0$.
+
+\emph{The terms with $w'$ and $w$.} Put $\tau=(B/B_{l'}-1)/d$. From $1/w=1+1/(Bs)$ and $1/w'=1+(1+d\tau)/(Bs)$ one gets $w=w'\bigl(1+\frac{d\tau}{1+Bs}\bigr)$. In $C_{l'}[P]/l'$ the terms with $w'$ are $\frac{2Nw'}n\bigl[\frac{np}\cD-(l'+N)\bigr]$. Since $np=n+1-Y$, $l'+N=n+1+d$ and $(l'+N)\cD=n+1+d+dT$, this is $-\frac{2Nw'}{n\cD}[Y+d+dT]$. The term with $w$ in $rp'/\cD$, from \eqref{dp}, is $\frac{2Nw'}{n\cD}\bigl(1+\frac{d\tau}{1+Bs}\bigr)Y$. The sum is $\frac{2Nw'}n\,\frac d\cD(T_0-T)$.
+
+\emph{The other terms} are, with $M'=l'+N$ and $rP'/l'=\frac{rp'}\cD-\frac{p\,d\,rT'}{M'\cD^2}$,
+\[M'+\frac{2E-(n+1)}\cD-\frac{d\,p\,rT'}{M'\cD^2}-\frac{(2+d)E}{\cD^2}.\]
+Multiply by $M'\cD^2/d$. Since $M'\cD-(n+1)=d(1+T)$ and $M'\cD=M'+dT$, the result is
+\[(M'+dT)(1+T)+2TE-M'E-p\,rT'=\bigl\{(n+1)(1+T)-(n+1)E+2TE-p\,rT'\bigr\}+d\bigl\{(1+T)^2-E\bigr\}.\]
+The second bracket is $S_A$. For the first one use $rg'=Nwg$ and \eqref{dp}: $rT'=Nwg\,Y-ng\,rp'=\frac{N}{1+Bs}\,gY+(n+1)g-2ngE$. With $1+T=gY$ and $Y+np=n+1$ the first bracket becomes $S_2$.\end{proof}
+
+\begin{proposition}\label{comp} If $S_2\ge0$ and $S_A\ge0$ everywhere between the horizons of $H$, with the function $p$ of $H$, then no harmonic $l'\ge3$ grows at $H$, and $Q_{l'}\ne Q_2$ for every $l'\ge3$ that has a critical charge at this ratio.\end{proposition}
+\begin{proof} By Lemma \ref{Bl} and $Y>0$, $T_0\ge T$. So $C_{l'}[P]\ge0$ by \eqref{main}, and $P$ is smooth on $[1,r_c]$ and zero at both horizons. By (\ref{i2}) $l'$ does not grow. At both horizons $p=E=0$, so $S_2=(n+1)^2g>0$ and $S_A=(n+1)^2g^2>0$ there, and $C_{l'}[P]$ is not identically zero. Suppose $Q_{l'}=Q_2$. Let $v$ be the static solution for $l'$ of (\ref{i5}). Integrate \eqref{en} for $u=v$ and this $P$. On the left the first two terms are $(fvv'/h_{l'}^2)'$ by \eqref{ode} with $\sigma=0$, so the integral is $0$. The integral of the right side is positive, a contradiction.\end{proof}
+So Theorem \ref{T}(b) follows if $S_2\ge0$ and $S_A\ge0$ at $H$ for every ratio. The difficulty is that $p$ and $Q_2$ are not known in closed form.
+
+\section{Upper bounds for $p$}\label{sBar}
+\subsection{It is enough to test an upper bound}
+\begin{lemma}\label{end} At a position between the horizons let $0<\bar p\le\frac{n+1}n$, $\bar E=\bar p^2/f$. Write $S_2=g\,[R(p)+aE]$ with
+\[R(p)=(n+1)^2(1-p)-\frac N{1+Bs}\,p\,(n+1-np),\qquad a=2(n+1)-\frac{n+3}g .\]
+If $S_A\ge0$ at $\bar p$, and $R(\bar p)+a\bar E\ge0$, and, in case $a>0$, also $R(\bar p)+\frac12\bar p\,|R'(\bar p)|\ge0$, then $S_2\ge0$ and $S_A\ge0$ for every $p\in[0,\bar p]$.\end{lemma}
+\begin{proof} $S_A$ falls with $p$ as long as $np\le n+1$. $R$ is convex, and for $np\le n+1$, with $j=\frac1{1+Bs}$, $R'(p)=-(n+1)^2-Nj(n+1)+2nNjp\le-(n+1)(n+1-Nj)<0$. If $a\le0$, then $R+aE$ falls. If $a>0$, then $R(p)+aE\ge R(\bar p)+|R'(\bar p)|(\bar p-p)+ap^2/f$. The minimum of the right side over $[0,\bar p]$ is at $\bar p$ or at $p_0=|R'(\bar p)|f/(2a)<\bar p$. In the second case its value is $R(\bar p)+|R'(\bar p)|(\bar p-\frac12p_0)\ge R(\bar p)+\frac12\bar p|R'(\bar p)|$.\end{proof}
+
+\subsection{Two families of bounds}
+Write $\cC[\bar p]=\frac12C_2[2\bar p]=(n+1)\bigl(1-\frac{2N}nw\bigr)+r\bar p'-N\bar p+2Nw\bar p-\frac{2\bar p^2}f$. On $H$ we have $\cC[p]=0$, so the difference $X=p-\bar p$ satisfies
+\begin{equation}\label{X} rX'=\cM X-\cC[\bar p],\qquad\cM=N(1-2w)+\frac{2(p+\bar p)}f .\end{equation}
+If $\bar p$ is smooth and zero at a horizon, $\cM$ is bounded there, because this horizon is a simple zero of $f$.
+
+\begin{lemma}\label{const} On $H$: $p\le p_h:=\dfrac{(n+1)B}{n(1+B)}\,(1-s)$ between the horizons.\end{lemma}
+\begin{proof} Let $\theta_1=\frac{(n+1)B}{n(1+B)}$. Inserting $\bar p=\theta_1(1-s)$, the terms with $w$ cancel, and $\cC[p_h]=n+1-N\theta_1-2\theta_1^2\,(1-s)^2/f$. With $v=1-s$ and $r^2=(1-v)^{-2/N}$,
+\begin{equation}\label{fv}\frac f{v^2}=\frac{k_1}v+q-\la R_2(v),\qquad R_2(v)=\sum_{k\ge2}\frac{z(z+1)\cdots(z+k-1)}{k!}\,v^{k-2},\quad z=\frac2N,\end{equation}
+which falls with $v$. So $(1-s)^2/f$ increases with $r$, and there is $r_3$ with $\cC[p_h]\ge0$ up to $r_3$ and $\le0$ beyond. Let $\cE>0$ with $r\cE'=-\cM\cE$, so $r(\cE X)'=-\cE\,\cC[p_h]$. At $r=1$ $X=0$; hence $X\le0$ up to $r_3$. Beyond $r_3$ the function $\cE X$ does not fall. At $r_c$ $p_h>0$, so $\cM$ is not integrable there and tends to $+\infty$, and $\cE\to0$. As $X$ is bounded, $\cE X\to0$ at $r_c$, so $\cE X\le0$ on $[r_3,r_c)$.\end{proof}
+
+For real numbers $c,c'$ let
+\begin{equation}\label{W}\begin{gathered}\ze=1-bL-cs-c's^2,\qquad b=\frac N{n+1},\\
+W=(n+1)\Bigl(1-\frac{n-2}nBs\Bigr)\ze^2+(1+Bs)\bigl(rf'\,\ze-f\,r\ze'-Nf\ze-2f\bigr)+2NBs\,f\ze .\end{gathered}\end{equation}
+A direct calculation gives $\cC[f/\ze]=W/\bigl((1+Bs)\ze^2\bigr)$. $W$ is a polynomial in $s$ and $L$, because $rs'=-Ns$ and $rL'=2L$. With this $b$ the terms without a factor $s$ cancel, and $W=\sum_{k=1}^5W_ks^k$ with
+\begin{equation}\label{Wk}\begin{aligned}
+W_1={}&2\bigl\{-c\,(n+1-nL)+(1-bL)[nx-N\be(1+L)]\bigr\},\\
+W_2={}&(n+1)c^2-Ncx+2\be c\,[(3n-2)L-2]+(1-bL)[2n\be x-(3n-1)q]-c'[(3n+1)-(3n-1)L],\\
+W_3={}&2(n+1)cc'-(n+1)(n-2)\be c^2+2Nqc+nN\be cx-n(n+1)\be q(1-bL)\\&+\be c'[(n^2+5n-4)L-(n^2-n+4)],\\
+W_4={}&(n+1)c'^2-2(n+1)(n-2)\be cc'+Nqc'+2nN\be xc',\qquad W_5=-(n+1)(n-2)\be c'^2-nN\be qc' .\end{aligned}\end{equation}
+\emph{$W$ is never identically zero along a hole with $\la>0$.} The only term with $L^2$ is $\frac{2N^2B}{n(n+1)}\,sL^2$. As a function of $s$ it is a constant times $s^{1-4/N}$, and all other terms are powers of $s$ with exponents $\ge1-2/N$. So $W$, which is analytic in $r$, has only isolated zeros.
+
+\begin{lemma}\label{two} Let $c,c'$ be real numbers.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] If $\ze>0$ and $W\le0$ on $[r_3,r_c]$ for the hole $H$, then $p\le f/\ze$ on $[r_3,r_c]$.
+\item[(b)] If for a hole with $\la,q,k_1>0$ one has $\ze>0$ on $[1,r_c]$ and $W$ does not change sign there, then this hole is not one of the holes $H$: $Q\ne Q_2$.
+\end{enumerate}\end{lemma}
+\begin{proof} Let $\bar p=f/\ze$ and $r\cE'=-\cM\cE$, $\cE>0$. As $\bar p$ is zero at each horizon where $\ze>0$, $\cM$ is bounded and $\cE$ is bounded away from $0$ there. By \eqref{X}
+\[r\,(\cE X)'=-\frac{\cE\,W}{(1+Bs)\,\ze^2}.\]
+(a) $X(r_c)=0$ and $\cE X$ does not fall on $[r_3,r_c]$, so $X\le0$. (b) If the hole were $H$, $X$ would be zero at both horizons, and the integral of the right side would be $0$. But $W$ has one sign and only isolated zeros.\end{proof}
+In two cases $f/\ze$ solves $\cC[\bar p]=0$ exactly, that is $W=0$ identically: for $\la=0$, $Q=M$ with $\ze=1-s$, and for $M=Q=0$ (de~Sitter space, $B=0$) with $\ze=1-bL$.
+
+\section{The criterion}\label{sCrit}
+\begin{proposition}\label{crit} Let $n\ge6$ be an integer. Suppose that every hole with $\la>0$, $q>0$, $k_1>0$ and $\frac n{n-2}<B<n$ has at least one of these properties:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] $U$ has no zero between the horizons;
+\item[(ii)] for some $c,c'$, $\ze>0$ on $[1,r_c]$ and $W$ does not change sign there;
+\item[(iii)] for some $c,c'$, at every position between the horizons $S_2\ge0$ and $S_A\ge0$ for all $p\in[0,\bar p]$, where $\bar p=p_h$, or $\bar p=f/\ze<\frac{n+1}n$ if $\ze>0$ and $W\le0$ from $r_c$ inwards down to this position.
+\end{enumerate}
+Then Theorem \ref{T} holds for $D=n+2$.\end{proposition}
+\begin{proof} Fix the ratio $r_h/r_c$. The hole $H$ exists by (\ref{i4}) and satisfies the four conditions by Lemma \ref{H}; $q>0$ because $Q_2>0$. Lemma \ref{H} excludes (i), Lemma \ref{two}(b) excludes (ii). So $H$ has property (iii). By Lemmas \ref{const} and \ref{two}(a) $0<p\le\bar p$ at every position, so $S_2\ge0$ and $S_A\ge0$ with the $p$ of $H$. By Proposition \ref{comp} no $l'\ge3$ grows at $H$. If $l'$ grows for some charge, (\ref{i3}) gives $Q_{l'}\ge Q_2$, and Proposition \ref{comp} excludes equality. This is (b). If a harmonic $l'\ge3$ grows at some hole, extremal or not, then $Q>Q_{l'}>Q_2$, so $l=2$ grows too; with (\ref{i1}) this is (a).\end{proof}
+Property (iii) is a property of formulas, not a statement on growth. It can also hold for a hole at which $l=2$, or even $l=3$, grows: there \eqref{dp} has no solution $p$ that is positive between the horizons and zero at both, and nothing is claimed.
+
+For $p=p_h$ the second inequality is explicit: $S_A\ge0$ if and only if $f\ge(1-s)^2\max(\be^2,q)$.
+
+\section{The computation for one dimension at a time: $D=8$ to $17$}\label{sOne}
+\begin{theorem}[computer-assisted]\label{Tone} The hypothesis of Proposition \ref{crit} holds for $n=6,\dots,15$.\end{theorem}
+Two programs, \texttt{certL.cpp} and \texttt{coverB.cpp}, prove this for one $n$ at a time.
+
+\subsection{Variables}\label{sVar}
+Let $\mu=\frac1n$, $\nu=\frac1B$, so $\be=\mu/\nu$; $e=1-\be$ and
+\begin{equation}\label{co} G=\frac{\la/e-e}{\be},\qquad a_0=\Bigl(1+\frac{2\nu}{1+\mu}\Bigr)^{-1},\qquad K=\frac{k_1}{e\be}.\end{equation}
+From \eqref{par} and \eqref{f}
+\begin{equation}\label{hole}\la=e\,(e+\be G),\qquad q=\be\,(\be+e\,a_0G),\qquad K=\frac{2(1-\nu)}{1-\mu}-G\Bigl(a_0+\frac{1+\mu}{1-\mu}\Bigr).\end{equation}
+So for given $n$ a hole is given by $(e,K)$, or by $(e,\ell)$ with $\ell=\la/e=e+\be G$.
+\begin{lemma}\label{range} For a hole as in Proposition \ref{crit}, $0<e<1-\frac1{n-2}$, $0<\ell<2$ and $0<K<4.8$.\end{lemma}
+\begin{proof} The first statement is $\frac n{n-2}<B<n$. $K>0$ gives $G<2/(1+\mu)$, so $\ell<e+2\be=1+\be<2$. For $K$: $\la>0$ gives $G>-e/\be$ and $q>0$ gives $G>-\be/(ea_0)$, so $G>-a_0^{-1/2}$. With $a_0<1$ this gives $K<\frac2{1-\mu}\bigl(1-\nu+a_0^{-1/2}\bigr)$. Since $a_0^{-1/2}<(1+2\nu)^{1/2}$ and $(1+2\nu)^{1/2}-\nu$ falls with $\nu>\mu$, $K<2+\frac{2(1+2\mu)^{1/2}}{1-\mu}\le2+2.4\,\sqrt{4/3}<4.8$ for $n\ge6$.\end{proof}
+Instead of $p$ the programs use $t$ with $n+1-np=(1+Bs)(1+t)$. Let $m_0=\frac1{1+Bs}=\frac\nu{\nu+s}$. Then
+\begin{equation}\label{St}\begin{gathered}
+t=\frac{1-\be s-p}{\mu+\be s},\qquad\frac{S_A}{\ga^2}=(1+t)^2-\frac E{\ga^2},\\
+\frac{S_2}{n\ga}=\bigl[(1+4\mu-\mu^2)(1-m_0)+4\mu m_0\bigr]t+\mu(1-\mu)t^2\\\qquad{}+(E-1)\bigl[2(1+\mu)m_0-(1+3\mu)\bigr]-(1+3\mu)\Bigl(\frac1\ga-1\Bigr)E .\end{gathered}\end{equation}
+For $\bar p=p_h$ one has the constant $t=t_h=\frac{n-B}{1+B}=\frac e{\mu+\be}$.
+
+\emph{The corner.} For $e\to0$, that is $\la\to0$ and $q\to1$, the values of $S_2$ and $S_A$ at the bounds $\bar p$ in use, and $W$, tend to zero. So no finite set of boxes can work with them directly. In all formulas the factor $e$ is therefore divided out, in \texttt{coverB} by hand and in \texttt{certL} by an arithmetic that carries the value at $e=0$ and the difference quotient along; for positions far from the hole, where $L$ need not be small, the factor is $e+L$ instead. In the same way the position near the hole is described by $v=1-s$ and by the quotients
+\[\alpha=\frac{eK}{eK+v},\qquad\frac\alpha e=\frac K{eK+v},\]
+which are treated as free variables with their full ranges in the cells at the hole. By \eqref{fv}
+\begin{equation}\label{near} f=\be v\,(eK+v)\,\bigl[\alpha+(1-\alpha)\,(q-\la R_2(v))/\be\bigr].\end{equation}
+After this division the tested functions are defined up to $e=0$, $K=0$, $v=0$, as functions of the hole, the position and these quotients ($\alpha/e$ can be arbitrarily large there). So the limits $\Lambda\to0$, $Q\to Q_{\rm ext}$ and $r_c\to r_h$ lie inside or on the edge of closed boxes and need no separate argument.
+
+\subsection{What the programs test}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l@{\quad}p{5.9cm}@{\quad}p{5.9cm}}
+\hline & \texttt{certL.cpp} & \texttt{coverB.cpp}\\\hline
+holes & $e\in[0,1-\frac1{n-2}]$, $K\in[0,6]$, $60\times60$ boxes & same $e$, $\ell\in[0,2]$, $48\times40$ boxes\\
+positions & from $s=0$ to the hole; every tested cell is recorded & from the hole to $s=0$; each cell must begin where the last one ended\\
+property (iii) & at each position $p_h$ or $f/\ze$ & $p_h$ as far as it is enough, then $f/\ze$ up to $r_c$\\
+rounding & every result widened by $2.3\cdot10^{-16}$ relative and $10^{-290}$ absolute & hardware rounding upwards, lower ends stored with a minus sign\\
+operations & $+,-,\times,/,\sqrt{\ }$ & the same, and an $N$-th root checked by powers\\\hline
+\end{tabular}
+\end{center}
+For each box of holes a program tries (i), in the form $f(s_U)<0$ at the zero $s_U=\frac n{(n-2)B}$ of $U$, and (ii) and (iii) with a short list of pairs $(c,c')$. In most of them $c$ is the number $c_0$ for which $W_1=0$ at $L=\la$, and $c'$ follows one of a few rules, for example that $\ze(r_h)$ is a fixed multiple of $k_1$; in others $c'=0$. The lists are not part of the statement: any pair is allowed. In (iii) the two tests of Lemma \ref{end} are made at $\bar p$, and $1+t>0$, which is $\bar p<\frac{n+1}n$, is tested. If nothing works, the box is divided. A box counts as closed only if the accepted cells cover all positions from the hole to $s=0$ without a gap, where cells beyond the outer horizon are allowed if $f<0$ or $L>1$ is shown there. The closed parts of each starting box must add up to the whole of it; their fractions are powers of $\frac12$, so the sum is exact. Neighbouring boxes and cells have the same floating-point number as common end. The program prints \texttt{CLOSED} only if nothing is left open, and returns an error otherwise.
+
+\emph{Result} (public run 51627961758, 24 December 2026, 20 of 20 jobs closed; see ``Programs''). Number of closed boxes:
+\begin{center}\small
+\begin{tabular}{l@{\ \ }rrrrrrrrrr}
+\hline $D$ & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17\\\hline
+\texttt{certL} & 86309 & 35822 & 32688 & 31429 & 32055 & 34295 & 37159 & 39898 & 42487 & 45122\\
+\texttt{coverB} & 51678 & 12097 & 9755 & 9208 & 9099 & 9093 & 9183 & 9265 & 9603 & 9738\\\hline
+\end{tabular}
+\end{center}
+This proves Theorem \ref{Tone}, and with Proposition \ref{crit} Theorem \ref{T} for $D=8$ to $17$.\hfill$\square$
+
+\ifallD
+\section{All dimensions $D\ge17$ at once}\label{sAll}
+\begin{theorem}[computer-assisted\ifsecondrun\else, one program\fi]\label{Tall} The hypothesis of Proposition \ref{crit} holds for every integer $n\ge15$.\end{theorem}
+\subsection{The inequalities for real $\mu\in(0,\frac1{15}]$}
+In \eqref{hole} and \eqref{St} the dimension enters only through $\mu=1/n$, $\nu=1/B$ and $m_0=\nu/(\nu+s)$, and through $L=\la s^{-2/N}$. So one can treat $\mu$ as a real variable and cover $0\le\mu\le\frac1{15}$ by intervals. A closed cover proves the inequalities for every real $\mu$ in $(0,\frac1{15}]$; the value $\mu=0$ is only an end point and stands for no dimension. For this the tested functions must be bounded near $\mu=0$, also where $\be$, $\nu$ or $e$ tends to $0$. With $\be\to0$ in mind write
+\[\begin{gathered}x=\be\wh x,\quad q=\be\wh q,\quad f=\be\wh f,\quad\ze=\be\wh\ze,\quad c=\be\wh c,\quad c'=e\be c_p,\\
+\varphi=\frac{1-L}\be,\quad\wh y=\frac{1-bL}\be=\varphi+\frac{2\nu L}{1+\mu} .\end{gathered}\]
+Then
+\[\wh x=2-\frac{2e\nu a_0G}{1+\mu},\quad\wh q=\be+ea_0G,\quad\wh f=\varphi-\wh xs+\wh qs^2,\quad\wh\ze=\wh y-\wh cs-ec_ps^2 .\]
+With $c=c_0:=(1-b\la)\frac{nx-N\be(1+\la)}{n+1-n\la}$, $m_1=1-m_0$, $L_r=(L-\la)/\be$ and $\Delta=(1+\mu-\la)/\be$ the polynomial \eqref{W} takes the form
+\begin{equation}\label{V}\begin{aligned}
+\frac{\mu\nu\,W}{\be^2(\nu+s)^2s}={}&-2\be m_0^2\,\frac{L_r}\nu\,\wh B+m_0m_1V_2+m_1^2\,(V_3+sV_4+s^2V_5),\\
+\wh B={}&b(1-\mu)\varphi+\nu\Bigl[2b-1-\frac{\nu\la}\Delta+\frac{2e\nu a_0G}{(1+\mu)\be\Delta}\Bigr],\\
+V_2={}&\wh c\,[(1+\mu)\wh c-(1-\mu)\wh x+2(3-2\mu)L-4\mu]+\wh y\,[2\be\wh x-(3-\mu)\wh q]-ec_p[2\nu+(3-\mu)\varphi],\\
+V_3={}&\wh c\,[2\nu(1-\mu)\wh q+(1-\mu)\wh x-(1+\mu)(1-2\mu)\wh c]-(1+\mu)\wh q\,\wh y\\&+ec_p[2\nu(1+\mu)\wh c+6\nu-8\mu\nu-(1+5\mu-4\mu^2)\varphi],\\
+V_4={}&ec_p\bigl[\nu(1+\mu)ec_p+\nu(1-\mu)\wh q+2(1-\mu)\wh x-2(1+\mu)(1-2\mu)\wh c\bigr],\\
+V_5={}&-ec_p\bigl[(1+\mu)(1-2\mu)ec_p+(1-\mu)\wh q\bigr].\end{aligned}\end{equation}
+Here nothing is divided by $\mu$. The position enters through $s$ and $L$, and the relation $L=\la s^{-2/N}$ between them reads, with $Y=\ln\frac1s$ and $\phi_1(u)=(e^u-1)/u$,
+\begin{equation}\label{Lr} L_r=\frac{2\la}{1-\mu}\,(\nu Y)\,\phi_1\Bigl(\frac{2\mu Y}{1-\mu}\Bigr),\qquad\mu Y=\be\,\nu Y .\end{equation}
+So in $f$, $\ze$, $S_2$ and $S_A$ the logarithm $Y$ appears only as $\nu Y$, and $\nu\ln\frac1\nu\to0$ for $\nu\to0$. In \eqref{V} $L_r$ stands divided by $\nu$ and can be large. But only the upper bound $W\le0$ is needed, and there it is enough to use the lower bound $\frac{L_r}\nu\ge\frac{2\la}{1-\mu}Y$ if $\wh B\ge0$. The program uses it only in cells in which it has shown $\wh B\ge0$. Rule (ii) with $W\ge0$ is not used for large $n$.
+
+\subsection{The set of holes}
+\begin{lemma}\label{charts} Let $n\ge15$ and let a hole be as in Proposition \ref{crit}. Then it lies in one of the sets
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[1:] $0\le e\le0.65$, $0\le\ell\le2$, $0\le\mu\le\frac1{15}$;
+\item[2:] $0\le\be\le0.35$, $-5\le G/\be\le16$, $0\le\nu\le1$, $\mu=\be\nu\le\frac1{15}$;
+\item[3:] $0\le\be\le0.35$, $0\le G\le2.04$, $0\le\be/G\le\frac1{16}$, $0\le\nu\le1$, $\mu=\be\nu\le\frac1{15}$.
+\end{enumerate}\end{lemma}
+\begin{proof} If $\be\ge0.35$, use Lemma \ref{range}. Let $\be\le0.35$, so $e\ge0.65$. From $q>0$, $G/\be>-1/(ea_0)=-(1+\frac{2\nu}{1+\mu})/e>-3/0.65>-5$. If $G/\be>16$, then $G>0$, $\be/G<\frac1{16}$, and $G<2$ by the proof of Lemma \ref{range}.\end{proof}
+The program \texttt{allD.cpp} covers these sets by $26\times40\times2$, $10\times42\times20$ and $24\times8\times20$ starting boxes, 14320 in all. In sets 1 and 2 it shows for each box that it contains no hole, or (iii), or (ii) with $W\le0$; in set 3 that it contains no hole, or (ii) with $W\le0$. For (ii) it takes $c=c_0$, $c'=0$. Property (i) is not used.
+
+\subsection{Positions}
+From the hole outwards: cells in $\alpha$, $\alpha/e$ and $v$ for $v\le\frac12$, as in Section \ref{sVar}; cells in $s$ from $\frac12$ to $\frac1{10}$ (from $1$ to $\frac1{10}$ for (ii)); cells in $m_0=\nu/(\nu+s)$ from its value at $s=\frac1{10}$ up to $0.98$, where $s=\nu m_1/m_0$ and $\nu Y=\nu\ln\frac1\nu+\nu\ln\frac{m_0}{m_1}$; and the last part $m_0\ge0.98$ up to $r_c$, in cells of $L$ or of $\varphi$. In the last part $s$ is bounded by $L$. From \eqref{Lr} and $\ln\frac L\la\ge\frac{L-\la}L\ge L-\la$ for $L\le1$
+\[Y\ge\frac{k_0}\nu,\quad k_0=(1-\mu)\max\Bigl(\frac{L_r}2,\frac{\ln(L/\la)}{2\be}\Bigr),\qquad\text{so}\quad\frac s\nu\le\frac{e^{-k_0/\nu}}\nu .\]
+The program takes the maximum of the right side over the interval of $\nu$. The positions are again joined at identical numbers.
+
+\subsection{The factors, and the corners}
+The tested functions are $S_2$, $S_A$, $W$ and the second test of Lemma \ref{end}, multiplied by positive functions:
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l@{\quad}l@{\quad}l}
+\hline & $s\ge\frac12$ & $s\le\frac12$\\\hline
+$S_2/(n\ga)$ with $p_h$; with $f/\ze$ & $\be/e$; $\be/e$ & $\be/(e+L)$; $\wh\ze\,\be/(e+L)$\\
+$S_A$ with $f/\ze$ & $\be^2/e$ & $\ze^2/(e+L)$\\
+$W$ & $\mu\nu/\bigl(\be^2e(eK+v)^2\bigr)$ & $\mu\nu/\bigl(\be^2(\nu+s)^2s(e+L)\bigr)$\\\hline
+\end{tabular}
+\end{center}
+For $c'=0$ the last column is used at every $s$, and in sets 2 and 3 $W$ is divided in addition by $\be$ or by $G$. For $p_h$ the condition $S_A\ge0$ is tested in the form $f\ge v^2\max(\be^2,q)$.
+
+This is not enough where an inequality becomes an equality in the limit or a quotient has no limit. There are four such corners, and in each the terms are collected by hand so that the brackets have a sign of their own: $\la,\mu\to0$ (terms with $\nu$ and with $m_1$ apart); $e,\ell,\mu\to0$ (terms with $G$ apart); $\be,\nu,\varphi\to0$ (the factor of $c_p$ in \eqref{V} is written with $\nu$ and $\varphi$ apart); and $\wh\ze\to0$, which happens for $\nu,\varphi,s\to0$. In the last one $\wh f\ge0$ gives
+\[\wh\ze=\wh f+\frac{2\nu L}{1+\mu}+s\,(\wh x-\wh qs-\wh c-ec_ps)\ \ge\ \frac{2\nu L}{1+\mu}+s\,(\wh x-\wh qs-\wh c-ec_ps).\]
+Where the last bracket is shown to be positive, $\nu/\wh\ze\le\frac{1+\mu}{2L}$ and $s/\wh\ze$ stay bounded, and the inequality for $S_2$ is linear in $\nu/\wh\ze$. The rearranged formulas are in the program and in \texttt{programs/README.md}; each of them is compared there with the definition.
+
+\subsection{Result}
+Public run 51625312448, 24 December 2026: 13 of 13 shares closed, all 14320 starting boxes, 469384 closed boxes, none open. This proves Theorem \ref{Tall}, and with Proposition \ref{crit} Theorem \ref{T} for every $D\ge17$. The case $D=17$ is covered by all \ifsecondrun four\else three\fi\ programs. \ifsecondrun\else For $D\ge18$ no other program has confirmed the result.\fi\hfill$\square$
+\fi
+
+\section{Controls and special cases}\label{sCon}
+\subsection{Controls of the programs}
+The programs print the results of the following tests, and a run counts only if all tests of its program are passed. (1) The formulas after division by $e$ (or $e+L$) and by powers of $\be$ are compared with the definitions \eqref{S} and \eqref{W} at random holes and positions: about 22000 to 29000 comparisons for each $n\le15$ and program, none failed\ifallD; 300 rounds of about 24000 for all $n\ge15$, none failed\fi. (2) The interval operations \ifallD of \texttt{coverB} and \texttt{allD} \else of \texttt{coverB} \fi are compared with exact integers. (3) With the inequality $S_2\ge3\la$, which is stronger and false for many holes, most test boxes must stay open. (4) Artificial gaps between cells and the omission of one box must be noticed. (5) In \texttt{coverB} the sign of $W$ in (ii) is compared with a direct solution of the equation for $l=2$; in \texttt{certL} no hole may get both signs. \ifallD(6) At 15378 random holes with real $n$ between $15$ and $15000$ the box that closes around the hole is found, and the property used there is checked from the definitions in floating point at 260 positions; none was wrong. (7) \else(6) \fi The programs above contain no harmonic $l\ge3$: the step to them is Lemma \ref{id}, done by hand and checked in exact rational arithmetic. As a control of this step a separate program solves the static equation for $l=2,3,4$ in floating point: at 122 holes where $l=2$ is critical ($D=8$ to $17$, $32$, $62$, $102$) neither $l=3$ nor $l=4$ grows, and near 12 extremal holes at which $l=3$ grows by \cite[Theorem 10]{C} the program finds this growth.
+
+These controls find mistakes in programs and formulas. They do not replace a second author: the text and all programs come from one project.
+
+\subsection{The theorem in special cases}
+\emph{No charge.} Then no mode grows \cite{Ca}, and the theorem says nothing. \emph{Extremal holes.} For $D\ge7$ and $\Lambda>0$ the harmonic $l=2$ grows at each of them by (\ref{i4}), so (a) is clear there, and (b) says that every threshold is below $Q_{\rm ext}$. \emph{$\Lambda=0$.} No mode grows, not even for $Q=M$, and the theorem says nothing. The hole $\Lambda=0$, $Q=M$ is the point where $S_2=S_A=0$ for all $s$, with $p=1-s$.
+
+\emph{$r_c\to r_h$.} Here everything is explicit. In this limit $k_1\to0$ and $U_l\to U_l(1)$ uniformly between the horizons. If $U_l(1)>0$, (\ref{i2}) with $P=0$ shows that $l$ does not grow; if $U_l(1)<0$, the energy $\int(fu'^2+U_lu^2/r^2)h_l^{-2}dr$ is negative for $u=1$ (cut off near the horizons), and $l$ grows \cite[Section 8]{C}. The sign of $U_l(1)$ is that of $\frac n{n-2}-B_l$, and with $(n+1)x=2+2nq$ this gives the limit of the threshold
+\begin{equation}\label{nar}\frac{Q_l^2}{r_h^{2N}}\ \to\ \frac{(l-1)(l+n)-(n-2)}{2(n-1)(n-2)},\end{equation}
+if this number is smaller than $\frac1n$, the end of the range of $q$ in this limit. For $l=2$ it is $\frac2{(D-3)(D-4)}$, the value of \cite{CLM}. The right side of \eqref{nar} increases with $l$, in agreement with the theorem. For $l=3$ it is $\frac{n+8}{2(n-1)(n-2)}$, which is below $\frac1n$ only for $n\ge14$: near $r_c=r_h$ the harmonic $l=3$ has a threshold for $D\ge16$, and none for $8\le D\le15$.
+
+\emph{Numerical values, not proved.} From a program that integrates the equation with the potential in the long form of \cite{KI2}, without the functions $p$, $S_2$, $S_A$ and $W$ of this paper; $Q_l/Q_{\rm ext}$; a dash means that no growth was found for $Q^2\le(1-10^{-7})\,Q_{\rm ext}^2$:
+\begin{center}\small
+\begin{tabular}{l@{\quad}cc@{\qquad}cccc}
+\hline & \multicolumn{2}{c}{$D=11$} & \multicolumn{4}{c}{$D=17$}\\
+$r_h/r_c$ & $l=2$ & $l=3$ & $l=2$ & $l=3$ & $l=4$ & $l=5$\\\hline
+$0.35$ & $0.9650$ & $0.9987$ & $0.9345$ & $0.9867$ & $0.9977$ & $0.9998$\\
+$0.50$ & $0.8985$ & $0.9944$ & $0.8462$ & $0.9643$ & $0.9928$ & $0.9993$\\
+$0.65$ & $0.8042$ & $0.9899$ & $0.7269$ & $0.9353$ & $0.9882$ & $0.9993$\\
+$0.80$ & $0.7042$ & $0.9951$ & $0.5901$ & $0.9219$ & $0.9942$ & --\\\hline
+\end{tabular}
+\end{center}
+So a dash does not exclude growth: very close to extremality the program is not sensitive enough. For $D=11$ it does not see $l=4$, but \cite[(4.9)]{DS} found it for the extremal hole with $r_h/r_c=\frac12$, and for $D=8$ it does not see $l=3$, which grows for some extremal holes \cite[Theorem 10]{C}. The order $Q_3<Q_4<Q_5$ in the table is an observation; the theorem does not contain it.
+
+\section{Limits and open questions}
+The limits of the statement are listed in Section \ref{sNot}. The proof has these weak points. It uses a preprint of the author \cite{C} for the existence of the thresholds and for $D\le7$. The inequalities are verified by computer; \ifallD\ifsecondrun\else for $D\ge18$ by a single program, \fi\fi nobody outside the project has checked the programs. A proof of (iii) or of a similar inequality by hand would be better.
+
+Open are: the order among the harmonics $l\ge3$; whether $l=2$ has the largest growth rate, as the numerical work of \cite{DS} at extremality and the limit of large $D$ \cite{LZC} indicate; other horizons than the round sphere; rotating holes.\ifallD\else\ Open is also the case $D\ge18$. Tanabe's formula supports the statement there, but does not prove it for any given $D$.\fi
+
+\section*{Programs}
+All programs are in the folder \texttt{programs} of
+\begin{center}\url{https://github.com/arhancanli/quantavane-l2-decides-charged-black-holes}\end{center}
+\texttt{certL.cpp} and \texttt{coverB.cpp} prove Theorem \ref{Tone}\ifallD, \texttt{allD.cpp} proves Theorem \ref{Tall}\ifsecondrun, and so does \texttt{boxes.cpp} in the folder \texttt{second\_all}\fi\fi. \texttt{check\_identities.py} checks \eqref{par}, \eqref{St}, \eqref{W} and \eqref{Wk}, and \texttt{check\_paper.py} the other identities of the text, among them \eqref{dp}, \eqref{main}\ifallD, \eqref{hole}, \eqref{near} and \eqref{V}\else, \eqref{hole} and \eqref{near}\fi, in exact rational arithmetic at 200 random points each, with a control that must fail. \texttt{check\_l3.cpp} is the control with $l=3$ and $4$, and \texttt{direct\_thresholds.c} gives the table of Section \ref{sCon}; both are floating point. The \ifallD \ifsecondrun three\else two\fi\ runs named in the text were made \else run named in the text was made \fi on public machines of GitHub, in the repository \texttt{arhancanli/quantavane-two-source-de-sitter}: run 51627961758 on the branch \texttt{interval-tests-73}, commit \texttt{7ffc872}\ifallD, run 51625312448 on the branch \texttt{interval-tests-72}, commit \texttt{b25e82c}\ifsecondrun, and run 51639300346 on the branch \texttt{interval-tests-85}, commit \texttt{ba72e40}\fi\fi. The files of the certificates are the same byte for byte, and the lines with the results are in \texttt{programs/results}. The workflows of the repository repeat \ifallD all of them\else the run\fi. \ifallD Each takes a few minutes.\else It took less than three minutes.\fi
+
+\section*{Status}
+This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{C} A.~Canli, Charged static black holes with a cosmological constant: exactly one critical charge in every dimension $D\ge7$, preprint, version 3.1, December 2026, \url{https://github.com/arhancanli/quantavane-charged-black-hole-stability}. The theorems and lemmas are quoted with the numbers of this version.
+\bibitem{Ca} A.~Canli, Scalar-type mode stability of static vacuum black holes with a cosmological constant in every dimension, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-black-hole-stability}. For $\Lambda=0$, and for $D\le6$ with $\Lambda>0$, this is due to Kodama and Ishibashi, see Table~I of \cite{IK}.
+\bibitem{CLS} R.-G.~Cai, L.~Li, H.-T.~Sun, Instability in charged Gauss--Bonnet--de~Sitter black holes, Phys.\ Rev.\ D 105 (2022) 064032, arXiv:2109.06425.
+\bibitem{CLM} V.~Cardoso, M.~Lemos, M.~Marques, On the instability of \RN\ black holes in de~Sitter backgrounds, Phys.\ Rev.\ D 80 (2009) 127502, arXiv:1001.0019.
+\bibitem{CL} B.~Chen, P.-C.~Li, Static Gauss--Bonnet black holes at large $D$, arXiv:1703.06381 (2017).
+\bibitem{DS} O.~J.~C.~Dias, J.~E.~Santos, Origin of the \RN--de~Sitter instability, Phys.\ Rev.\ D 102 (2020) 124039, arXiv:2005.03673.
+\bibitem{IK} A.~Ishibashi, H.~Kodama, Perturbations and stability of static black holes in higher dimensions, Prog.\ Theor.\ Phys.\ Suppl.\ 189 (2011) 165, arXiv:1103.6148.
+\bibitem{Kim} M.~Kimura, A simple test for stability of black hole by $S$-deformation, Class.\ Quant.\ Grav.\ 34 (2017) 235007, arXiv:1706.01447.
+\bibitem{KT} M.~Kimura, T.~Tanaka, Robustness of the $S$-deformation method for black hole stability analysis, Class.\ Quant.\ Grav.\ 35 (2018) 195008, arXiv:1805.08625.
+\bibitem{KI2} H.~Kodama, A.~Ishibashi, Master equations for perturbations of generalized static black holes with charge in higher dimensions, Prog.\ Theor.\ Phys.\ 111 (2004) 29, arXiv:hep-th/0308128.
+\bibitem{KZ1} R.~A.~Konoplya, A.~Zhidenko, Stability of multidimensional black holes: complete numerical analysis, Nucl.\ Phys.\ B 777 (2007) 182, arXiv:hep-th/0703231.
+\bibitem{KZ3} R.~A.~Konoplya, A.~Zhidenko, Instability of higher dimensional charged black holes in the de~Sitter world, Phys.\ Rev.\ Lett.\ 103 (2009) 161101, arXiv:0809.2822.
+\bibitem{KZ4} R.~A.~Konoplya, A.~Zhidenko, Instability of $D$-dimensional extremally charged \RN(--de~Sitter) black holes: extrapolation to arbitrary $D$, Phys.\ Rev.\ D 89 (2014) 024011, arXiv:1309.7667.
+\bibitem{LZC} P.-C.~Li, C.-Y.~Zhang, B.~Chen, The fate of instability of de~Sitter black holes at large $D$, JHEP 11 (2019) 042, arXiv:1909.02685.
+\bibitem{Ta} K.~Tanabe, Instability of the de~Sitter \RN\ black hole in the $1/D$ expansion, Class.\ Quant.\ Grav.\ 33 (2016) 125016, arXiv:1511.06059.
+\bibitem{Ta2} K.~Tanabe, Charged rotating black holes at large $D$, arXiv:1605.08854 (2016).
+\bibitem{Vi} E.~Vitchev, Mode stability of \RN--Tangherlini black holes in the scalar gravitational sector, for $D=6$--$11$ and every charge up to extremality, preprint, 23 November 2026, doi:10.5281/zenodo.24478146.
+\end{thebibliography}
+\end{document}

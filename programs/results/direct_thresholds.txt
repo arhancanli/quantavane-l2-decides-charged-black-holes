@@ -1,0 +1,83 @@
+Output of direct_thresholds.c, 24 December 2026 (floating point). 'none': no growth up to 1-1e-7 of the squared extremal charge. Values that round to 1.000000 are not resolved; at rho 0.99 (D = 8 and 11) they are errors of the method, in the limit r_c -> r_h these l have no threshold. -1.000000: no growth seen for l = 2 up to the same charge. Very close to the extremal charge the program can miss growth.
+
+check, D = 9, Q_2/Q_ext at rho .927 .867 .794: 0.72942 0.76221 0.79824
+D 8 rho 0.10 Q_ext 0.99298 | Q_l/Q_ext l=2: -1.000000  3: none  4: none
+D 8 rho 0.20 Q_ext 0.97161 | Q_l/Q_ext l=2: 0.999734  3: none  4: none
+    at Q_2: B 5.7378 of (1.500, 6), p in [3.6e-06, 0.9112] < 1.1667, min(t-t_h) 7.9e-06, min S_2/lambda 18.8 at s 0.344, min S_A 0.177; one-signed W: 0 of 1500 barriers; shifted hole: 0 of 1500
+D 8 rho 0.35 Q_ext 0.91106 | Q_l/Q_ext l=2: 0.992554  3: none  4: none
+    at Q_2: B 5.1879 of (1.500, 6), p in [1.8e-06, 0.7604] < 1.1667, min(t-t_h) 4e-06, min S_2/lambda 20.2 at s 0.405, min S_A 0.574; one-signed W: 0 of 1500 barriers; shifted hole: 0 of 1500
+D 8 rho 0.50 Q_ext 0.81570 | Q_l/Q_ext l=2: 0.963705  3: none  4: none
+    Q/Q_ext 0.95402 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.98202 growth rates r_h*sigma: l=2 0.008210  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.99643 growth rates r_h*sigma: l=2 0.020369  l=3 0.000000  l=4 0.000000
+    at Q_2: B 4.3610 of (1.500, 6), p in [9.1e-07, 0.5298] < 1.1667, min(t-t_h) 2.4e-06, min S_2/lambda 22 at s 0.525, min S_A 1.21; one-signed W: 0 of 1500 barriers; shifted hole: 7 of 1500
+D 8 rho 0.65 Q_ext 0.69344 | Q_l/Q_ext l=2: 0.916484  3: none  4: none
+    at Q_2: B 2.3472 of (1.500, 6), p in [4.1e-07, 0.2735] < 1.1667, min(t-t_h) 1.6e-06, min S_2/lambda 22.7 at s 0.716, min S_A 1.97; one-signed W: 0 of 1500 barriers; shifted hole: 221 of 1500
+D 8 rho 0.80 Q_ext 0.56294 | Q_l/Q_ext l=2: 0.866424  3: none  4: none
+    Q/Q_ext 0.85772 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.93560 growth rates r_h*sigma: l=2 0.026632  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.98746 growth rates r_h*sigma: l=2 0.036726  l=3 0.000000  l=4 0.000000
+    at Q_2: B 2.5766 of (1.500, 6), p in [1.2e-07, 0.0841] < 1.1667, min(t-t_h) 9.7e-07, min S_2/lambda 23.9 at s 0.969, min S_A 2.84; one-signed W: 0 of 1498 barriers; shifted hole: 234 of 1498
+D 8 rho 0.90 Q_ext 0.48125 | Q_l/Q_ext l=2: 0.828580  3: none  4: none
+    at Q_2: B 1.3913 of (1.500, 6), p in [2.8e-08, 0.0193] < 1.1667, min(t-t_h) 5.1e-07, min S_2/lambda 21.9 at s 1, min S_A 3.68; one-signed W: 0 of 1494 barriers; shifted hole: 430 of 1493
+D 8 rho 0.96 Q_ext 0.43628 | Q_l/Q_ext l=2: 0.798749  3: none  4: none
+    Q/Q_ext 0.79072 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.90499 growth rates r_h*sigma: l=2 0.008663  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.98173 growth rates r_h*sigma: l=2 0.009652  l=3 0.000000  l=4 0.000000
+    at Q_2: B 1.2077 of (1.500, 6), p in [4.4e-09, 0.0029] < 1.1667, min(t-t_h) 2.1e-07, min S_2/lambda 22.2 at s 1, min S_A 4.36; one-signed W: 0 of 1494 barriers; shifted hole: 548 of 1496
+D 8 rho 0.99 Q_ext 0.41510 | Q_l/Q_ext l=2: 0.780952  3: 1.000000  4: 1.000000
+    at Q_2: B 1.1221 of (1.500, 6), p in [2.7e-10, 0.0002] < 1.1667, min(t-t_h) 5.4e-08, min S_2/lambda 22.5 at s 1, min S_A 4.76; one-signed W: 0 of 1496 barriers; shifted hole: 789 of 1497
+D 11 rho 0.10 Q_ext 0.99373 | Q_l/Q_ext l=2: 0.999629  3: none  4: none  5: none  6: none
+    at Q_2: B 6.1382 of (1.286, 9), p in [5.8e-06, 0.9881] < 1.1111, min(t-t_h) 2.6e-05, min S_2/lambda 19.3 at s 0.173, min S_A 0.0399; one-signed W: 0 of 1500 barriers; shifted hole: 92 of 1500
+D 11 rho 0.20 Q_ext 0.97468 | Q_l/Q_ext l=2: 0.994794  3: 0.999952  4: none  5: none  6: none
+    at Q_2: B 5.9325 of (1.286, 9), p in [5.2e-06, 0.9604] < 1.1111, min(t-t_h) 1.2e-05, min S_2/lambda 20 at s 0.181, min S_A 0.166; one-signed W: 0 of 1500 barriers; shifted hole: 69 of 1500
+D 11 rho 0.35 Q_ext 0.92029 | Q_l/Q_ext l=2: 0.965013  3: 0.998737  4: none  5: none  6: none
+    at Q_2: B 7.7427 of (1.286, 9), p in [4.1e-06, 0.8823] < 1.1111, min(t-t_h) 5.6e-06, min S_2/lambda 21.9 at s 0.215, min S_A 0.568; one-signed W: 0 of 1500 barriers; shifted hole: 20 of 1500
+D 11 rho 0.50 Q_ext 0.83021 | Q_l/Q_ext l=2: 0.898530  3: 0.994372  4: none  5: none  6: none
+    Q/Q_ext 0.88950 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.94766 growth rates r_h*sigma: l=2 0.000001  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.99606 growth rates r_h*sigma: l=2 0.079737  l=3 0.000001  l=4 0.000000
+    at Q_2: B 6.4072 of (1.286, 9), p in [2.3e-06, 0.7334] < 1.1111, min(t-t_h) 3.3e-06, min S_2/lambda 25.6 at s 0.296, min S_A 1.33; one-signed W: 0 of 1500 barriers; shifted hole: 40 of 1500
+D 11 rho 0.65 Q_ext 0.69987 | Q_l/Q_ext l=2: 0.804214  3: 0.989912  4: none  5: none  6: none
+    at Q_2: B 4.7854 of (1.286, 9), p in [1.1e-06, 0.4834] < 1.1111, min(t-t_h) 2.3e-06, min S_2/lambda 31.3 at s 0.486, min S_A 2.55; one-signed W: 0 of 1500 barriers; shifted hole: 190 of 1500
+D 11 rho 0.80 Q_ext 0.53896 | Q_l/Q_ext l=2: 0.704172  3: 0.995149  4: none  5: none  6: none
+    Q/Q_ext 0.69709 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.86203 growth rates r_h*sigma: l=2 0.090007  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.99661 growth rates r_h*sigma: l=2 0.120423  l=3 0.000001  l=4 0.000000
+    at Q_2: B 2.1102 of (1.286, 9), p in [3.4e-07, 0.1860] < 1.1111, min(t-t_h) 1.7e-06, min S_2/lambda 35.9 at s 0.886, min S_A 4.56; one-signed W: 0 of 1496 barriers; shifted hole: 175 of 1496
+D 11 rho 0.90 Q_ext 0.43040 | Q_l/Q_ext l=2: 0.638445  3: 0.999999  4: none  5: none  6: none
+    at Q_2: B 1.5026 of (1.286, 9), p in [7.8e-08, 0.0468] < 1.1111, min(t-t_h) 1.1e-06, min S_2/lambda 37.8 at s 1, min S_A 6.99; one-signed W: 0 of 1492 barriers; shifted hole: 310 of 1490
+D 11 rho 0.96 Q_ext 0.37028 | Q_l/Q_ext l=2: 0.596564  3: none  4: none  5: none  6: none
+    Q/Q_ext 0.59057 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.82337 growth rates r_h*sigma: l=2 0.027742  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.96726 growth rates r_h*sigma: l=2 0.028744  l=3 0.000000  l=4 0.000000
+    at Q_2: B 1.2006 of (1.286, 9), p in [1.2e-08, 0.0073] < 1.1111, min(t-t_h) 4.8e-07, min S_2/lambda 40 at s 1, min S_A 9.14; one-signed W: 0 of 1492 barriers; shifted hole: 462 of 1480
+D 11 rho 0.99 Q_ext 0.34231 | Q_l/Q_ext l=2: 0.574470  3: none  4: none  5: 1.000000  6: 1.000000
+    at Q_2: B 1.0676 of (1.286, 9), p in [6.9e-10, 0.0004] < 1.1111, min(t-t_h) 1.3e-07, min S_2/lambda 41.4 at s 1, min S_A 10.5; one-signed W: 0 of 1481 barriers; shifted hole: 676 of 1480
+D 17 rho 0.10 Q_ext 0.99427 | Q_l/Q_ext l=2: 0.997687  3: 0.999809  4: none  5: none  6: none
+    at Q_2: B 14.8339 of (1.154, 15), p in [9.3e-06, 0.9957] < 1.0667, min(t-t_h) 4.2e-05, min S_2/lambda 21.7 at s 0.0873, min S_A 0.0344; one-signed W: 0 of 1500 barriers; shifted hole: 0 of 1500
+D 17 rho 0.20 Q_ext 0.97688 | Q_l/Q_ext l=2: 0.984579  3: 0.997678  4: 0.999748  5: none  6: none
+    at Q_2: B 9.8840 of (1.154, 15), p in [8.3e-06, 0.9845] < 1.0667, min(t-t_h) 1.8e-05, min S_2/lambda 22.3 at s 0.0907, min S_A 0.145; one-signed W: 0 of 1500 barriers; shifted hole: 44 of 1500
+D 17 rho 0.35 Q_ext 0.92736 | Q_l/Q_ext l=2: 0.934498  3: 0.986724  4: 0.997683  5: 0.999808  6: none
+    at Q_2: B 8.7681 of (1.154, 15), p in [6.7e-06, 0.9512] < 1.0667, min(t-t_h) 7.3e-06, min S_2/lambda 24.4 at s 0.105, min S_A 0.513; one-signed W: 0 of 1500 barriers; shifted hole: 5 of 1500
+D 17 rho 0.50 Q_ext 0.84517 | Q_l/Q_ext l=2: 0.846250  3: 0.964262  4: 0.992821  5: 0.999296  6: 0.999998
+    Q/Q_ext 0.83775 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.90718 growth rates r_h*sigma: l=2 0.000001  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.97512 growth rates r_h*sigma: l=2 0.143989  l=3 0.000001  l=4 0.000000
+    at Q_2: B 10.5577 of (1.154, 15), p in [5.2e-06, 0.8824] < 1.0667, min(t-t_h) 3.3e-06, min S_2/lambda 29.2 at s 0.139, min S_A 1.32; one-signed W: 0 of 1500 barriers; shifted hole: 109 of 1500
+D 17 rho 0.65 Q_ext 0.72001 | Q_l/Q_ext l=2: 0.726851  3: 0.935335  4: 0.988223  5: 0.999337  6: none
+    at Q_2: B 5.1370 of (1.154, 15), p in [3.4e-06, 0.7320] < 1.0667, min(t-t_h) 2.2e-06, min S_2/lambda 39.7 at s 0.233, min S_A 3.04; one-signed W: 0 of 1498 barriers; shifted hole: 45 of 1498
+D 17 rho 0.80 Q_ext 0.53819 | Q_l/Q_ext l=2: 0.590096  3: 0.921869  4: 0.994235  5: none  6: none
+    Q/Q_ext 0.58417 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.77397 growth rates r_h*sigma: l=2 0.132002  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.94599 growth rates r_h*sigma: l=2 0.244168  l=3 0.000001  l=4 0.000000
+    at Q_2: B 3.0808 of (1.154, 15), p in [1.1e-06, 0.4077] < 1.0667, min(t-t_h) 2.6e-06, min S_2/lambda 61.6 at s 0.556, min S_A 7; one-signed W: 0 of 1494 barriers; shifted hole: 71 of 1494
+D 17 rho 0.90 Q_ext 0.39330 | Q_l/Q_ext l=2: 0.498578  3: 0.942255  4: none  5: none  6: none
+    at Q_2: B 1.8820 of (1.154, 15), p in [2.4e-07, 0.1281] < 1.0667, min(t-t_h) 2.3e-06, min S_2/lambda 78.3 at s 1, min S_A 14; one-signed W: 0 of 1484 barriers; shifted hole: 139 of 1481
+D 17 rho 0.96 Q_ext 0.30911 | Q_l/Q_ext l=2: 0.443564  3: 0.967536  4: none  5: none  6: none
+    Q/Q_ext 0.43911 growth rates r_h*sigma: l=2 0.000000  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.75262 growth rates r_h*sigma: l=2 0.062311  l=3 0.000000  l=4 0.000000
+    Q/Q_ext 0.97739 growth rates r_h*sigma: l=2 0.065422  l=3 0.001360  l=4 0.000000
+    at Q_2: B 1.3081 of (1.154, 15), p in [3.4e-08, 0.0213] < 1.0667, min(t-t_h) 1.2e-06, min S_2/lambda 90 at s 1, min S_A 21.9; one-signed W: 0 of 1472 barriers; shifted hole: 324 of 1479
+D 17 rho 0.99 Q_ext 0.27043 | Q_l/Q_ext l=2: 0.415456  3: 0.979775  4: none  5: none  6: none
+    at Q_2: B 1.0705 of (1.154, 15), p in [2e-09, 0.0013] < 1.0667, min(t-t_h) 3.5e-07, min S_2/lambda 97.4 at s 1, min S_A 27.6; one-signed W: 0 of 1475 barriers; shifted hole: 567 of 1476

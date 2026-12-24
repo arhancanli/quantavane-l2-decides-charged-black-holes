@@ -1,0 +1,37 @@
+Lines printed by the public run 51639300346 (GitHub Actions, 24 December 2026, repository arhancanli/quantavane-two-source-de-sitter,
+branch interval-tests-85, commit ba72e40afea8187577d1302aea46a57b9222cdc5): all jobs finished with success. mu = 1/n in (0, 1/15], n = D-2.
+
+RESULT control OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT points OK
+RESULT rules OK
+RESULT rules OK
+RESULT rules OK
+RESULT rules OK
+RESULT tests and controls PASSED
+RESULT N 15 chart 1 share 16 of 19: roots 242 closed 6437 (empty 380, first kind 4469, second kind 1588) open 0 roots not closed 0 broken 0 cells 2061074 CLOSED
+RESULT N 15 chart 1 share 9 of 19: roots 243 closed 18883 (empty 581, first kind 16949, second kind 1353) open 0 roots not closed 0 broken 0 cells 7809866 CLOSED
+RESULT N 15 chart 1 share 11 of 19: roots 242 closed 12854 (empty 464, first kind 9619, second kind 2771) open 0 roots not closed 0 broken 0 cells 6026134 CLOSED
+RESULT N 15 chart 1 share 17 of 19: roots 242 closed 7916 (empty 668, first kind 4746, second kind 2502) open 0 roots not closed 0 broken 0 cells 4237260 CLOSED
+RESULT N 15 chart 1 share 4 of 19: roots 243 closed 6902 (empty 460, first kind 3235, second kind 3207) open 0 roots not closed 0 broken 0 cells 3436589 CLOSED
+RESULT N 15 chart 1 share 6 of 19: roots 243 closed 28534 (empty 506, first kind 26691, second kind 1337) open 0 roots not closed 0 broken 0 cells 12074094 CLOSED
+RESULT N 15 chart 1 share 0 of 19: roots 243 closed 10045 (empty 298, first kind 8648, second kind 1099) open 0 roots not closed 0 broken 0 cells 3536378 CLOSED
+RESULT N 15 chart 1 share 13 of 19: roots 242 closed 6605 (empty 368, first kind 4381, second kind 1856) open 0 roots not closed 0 broken 0 cells 2519697 CLOSED
+RESULT N 15 chart 1 share 15 of 19: roots 242 closed 10344 (empty 442, first kind 5792, second kind 4110) open 0 roots not closed 0 broken 0 cells 4423980 CLOSED
+RESULT N 15 chart 1 share 3 of 19: roots 243 closed 19233 (empty 296, first kind 17690, second kind 1247) open 0 roots not closed 0 broken 0 cells 7510222 CLOSED
+RESULT N 15 chart 1 share 10 of 19: roots 242 closed 7077 (empty 345, first kind 4968, second kind 1764) open 0 roots not closed 0 broken 0 cells 2812052 CLOSED
+RESULT N 15 chart 1 share 2 of 19: roots 243 closed 25375 (empty 497, first kind 22116, second kind 2762) open 0 roots not closed 0 broken 0 cells 11054988 CLOSED
+RESULT N 15 chart 1 share 14 of 19: roots 242 closed 11766 (empty 751, first kind 7979, second kind 3036) open 0 roots not closed 0 broken 0 cells 6107473 CLOSED
+RESULT N 15 chart 1 share 7 of 19: roots 243 closed 6003 (empty 433, first kind 3611, second kind 1959) open 0 roots not closed 0 broken 0 cells 2596590 CLOSED
+RESULT N 15 chart 1 share 8 of 19: roots 243 closed 16999 (empty 437, first kind 14249, second kind 2313) open 0 roots not closed 0 broken 0 cells 7298924 CLOSED
+RESULT N 15 chart 1 share 18 of 19: roots 242 closed 18248 (empty 395, first kind 13601, second kind 4252) open 0 roots not closed 0 broken 0 cells 8050184 CLOSED
+RESULT N 15 chart 1 share 12 of 19: roots 242 closed 7087 (empty 293, first kind 4754, second kind 2040) open 0 roots not closed 0 broken 0 cells 2736507 CLOSED
+RESULT N 15 chart 1 share 1 of 19: roots 243 closed 5815 (empty 291, first kind 1917, second kind 3607) open 0 roots not closed 0 broken 0 cells 3835668 CLOSED
+RESULT N 15 chart 1 share 5 of 19: roots 243 closed 21659 (empty 547, first kind 19235, second kind 1877) open 0 roots not closed 0 broken 0 cells 8856743 CLOSED
+RESULT N 15 chart 2 share 0 of 1: roots 512 closed 3881 (empty 332, first kind 0, second kind 3549) open 0 roots not closed 0 broken 0 cells 87579 CLOSED
