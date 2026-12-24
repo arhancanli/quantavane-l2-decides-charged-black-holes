@@ -35,3 +35,6 @@ RESULT N 15 chart 1 share 12 of 19: roots 242 closed 7087 (empty 293, first kind
 RESULT N 15 chart 1 share 1 of 19: roots 243 closed 5815 (empty 291, first kind 1917, second kind 3607) open 0 roots not closed 0 broken 0 cells 3835668 CLOSED
 RESULT N 15 chart 1 share 5 of 19: roots 243 closed 21659 (empty 547, first kind 19235, second kind 1877) open 0 roots not closed 0 broken 0 cells 8856743 CLOSED
 RESULT N 15 chart 2 share 0 of 1: roots 512 closed 3881 (empty 332, first kind 0, second kind 3549) open 0 roots not closed 0 broken 0 cells 87579 CLOSED
+chart 1: 4608 closed root boxes, they tile the whole range
+chart 2: 512 closed root boxes, they tile the whole range
+RESULT N 15: COMPLETE, 20 of 20 shares CLOSED, 5120 root boxes
